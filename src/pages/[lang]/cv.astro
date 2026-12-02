@@ -255,7 +255,7 @@ const projects = t.projects.featured;
         </span>
         {/* A link to the server-made PDF; the script turns it into the print
             dialog where printing keeps the links (everywhere but iOS). */}
-        <a class="cv-btn cv-btn--primary" href={`/${t.lang}/CV_FerranHernandez.pdf`} id="cv-print">
+        <a class="cv-btn cv-btn--primary" href={`/${t.lang}/cv.pdf`} download="CV_FerranHernandez.pdf" id="cv-print">
           {t.cv.print}
         </a>
       </div>
@@ -606,7 +606,7 @@ const projects = t.projects.featured;
 
       /* Safari on iPhone / iPad prints to PDF without any link annotations,
          so there the button keeps its href and opens the PDF made by
-         /[lang]/CV_FerranHernandez.pdf. Everywhere else it opens the print dialog. */
+         /[lang]/cv.pdf. Everywhere else it opens the print dialog. */
       const isIOS =
         /iPad|iPhone|iPod/.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);

@@ -12,7 +12,7 @@ export default defineConfig({
   prefetch: true,
   output: "server",
   adapter: vercel({
-    // /[lang]/CV_FerranHernandez.pdf needs ~7 s warm and ~13 s on a cold
+    // /[lang]/cv.pdf needs ~7 s warm and ~13 s on a cold
     // start (Chromium is unpacked to /tmp); the old 10 s default cut it off.
     maxDuration: 60,
     // Chromium for that route: loaded from these files by path, which the

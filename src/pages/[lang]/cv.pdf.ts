@@ -30,7 +30,7 @@ async function launchBrowser() {
 
 export const GET: APIRoute = async ({ params, request, redirect }) => {
   const lang = params.lang?.toLowerCase();
-  if (!isSupportedLanguage(lang)) return redirect("/es/CV_FerranHernandez.pdf");
+  if (!isSupportedLanguage(lang)) return redirect("/es/cv.pdf");
 
   const cvUrl = new URL(`/${lang}/cv/`, request.url);
   const browser = await launchBrowser();
@@ -57,7 +57,7 @@ export const GET: APIRoute = async ({ params, request, redirect }) => {
     return new Response(pdf, {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `inline; filename="CV_FerranHernandez.pdf"`,
+        "Content-Disposition": `attachment; filename="CV_FerranHernandez.pdf"`,
         // Cached on Vercel's CDN until the next deployment (which purges it),
         // so Chromium only runs once in a while.
         "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
