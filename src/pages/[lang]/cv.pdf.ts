@@ -41,7 +41,9 @@ export const GET: APIRoute = async ({ params, request, redirect }) => {
     if (bypass) await page.setExtraHTTPHeaders({ "x-vercel-protection-bypass": bypass });
     // Desktop-sized viewport: the page lays the sheet out at its real A4 width.
     await page.setViewport({ width: 1280, height: 1800 });
-    const response = await page.goto(cvUrl.href, { waitUntil: "networkidle0", timeout: 30_000 });
+    // "load" covers the photo and stylesheets; waiting for network idle only
+    // adds time (and never settles if a preview toolbar keeps a connection).
+    const response = await page.goto(cvUrl.href, { waitUntil: "load", timeout: 30_000 });
     if (!response?.ok()) throw new Error(`CV PDF: ${cvUrl.href} answered ${response?.status()}`);
 
     // Same path as the print button: wait for the fonts, then let the page
