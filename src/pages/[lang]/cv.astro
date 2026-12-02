@@ -240,7 +240,7 @@ const projects = t.projects.featured;
     <nav class="cv-toolbar" aria-label="CV">
       <a class="cv-btn cv-btn--ghost" href={homeHref}>← {t.cv.back}</a>
       <div class="cv-toolbar__right">
-        <span class="cv-hint">{t.cv.printHint}</span>
+        <span class="cv-hint" id="cv-hint">{t.cv.printHint}</span>
         <span class="cv-langs">
           {supportedLanguages.map((code) => (
             <a
@@ -253,9 +253,11 @@ const projects = t.projects.featured;
             </a>
           ))}
         </span>
-        <button class="cv-btn cv-btn--primary" type="button" id="cv-print">
+        {/* A link to the server-made PDF; the script turns it into the print
+            dialog where printing keeps the links (everywhere but iOS). */}
+        <a class="cv-btn cv-btn--primary" href={`/${t.lang}/cv.pdf`} id="cv-print">
           {t.cv.print}
-        </button>
+        </a>
       </div>
     </nav>
 
@@ -602,7 +604,20 @@ const projects = t.projects.featured;
         stage.style.setProperty("--cv-zoom", String(Math.min(1, available / sheetPx)));
       }
 
-      document.getElementById("cv-print")?.addEventListener("click", () => window.print());
+      /* Safari on iPhone / iPad prints to PDF without any link annotations,
+         so there the button keeps its href and opens the PDF made by
+         /[lang]/cv.pdf. Everywhere else it opens the print dialog. */
+      const isIOS =
+        /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (isIOS) {
+        (document.getElementById("cv-hint") as HTMLElement | null)?.setAttribute("hidden", "");
+      } else {
+        document.getElementById("cv-print")?.addEventListener("click", (event) => {
+          event.preventDefault();
+          window.print();
+        });
+      }
       // Re-fit right before printing (screen styles still apply then, and the
       // sheet has the same content width as the printed page). Never mutate
       // the DOM while the print layout is active: Chromium may keep the page
