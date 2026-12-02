@@ -161,6 +161,61 @@ body {
   font-size: calc(9.3pt * var(--cv-scale));
   line-height: 1.42;
   overflow-wrap: break-word;
+  position: relative;
+}
+
+/* ---------- On-screen paper preview ----------
+   On screen the real sheet is only used for measuring and for printing (it
+   stays in the accessibility tree but is invisible); the viewer shows the
+   A4 sheets built by the script in .cv-pages, exactly as they will print. */
+
+.cv-stage {
+  position: relative;
+  align-items: flex-start;
+}
+
+.cv-stage > .cv-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cv-pages {
+  --cv-paper: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8mm;
+}
+
+.cv-page {
+  flex: none;
+  width: 210mm;
+  height: 297mm;
+  padding: var(--cv-margin-y) var(--cv-margin-x);
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.18);
+}
+
+.cv-page__window {
+  position: relative;
+  overflow: hidden;
+}
+
+.cv-sheet.cv-clone {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: auto;
 }
 
 .cv-sheet a {
@@ -564,6 +619,7 @@ body {
   }
 
   .cv-toolbar,
+  .cv-pages,
   [hidden] {
     display: none !important;
   }
@@ -574,12 +630,24 @@ body {
     zoom: 1 !important;
   }
 
+  .cv-stage > .cv-sheet {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: auto;
+  }
+
   .cv-sheet {
     width: auto;
     min-height: 0;
     padding: 0;
     background: transparent;
     box-shadow: none;
+  }
+
+  /* Page starts decided by the preview script (see pinPrintBreaks). */
+  [data-page-start] {
+    break-before: page;
   }
 
   .cv-section,
